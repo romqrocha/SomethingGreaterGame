@@ -4,5 +4,7 @@ using UnityEngine;
 public class GameConditions : ScriptableObject
 {
     public float Gravity;
+
+    public float ThrowStrength;
     
 }
