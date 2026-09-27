@@ -8,9 +8,17 @@ public class Item : MonoBehaviour
 
     private Vector2 _gravForce;
 
-    void ApplyForce(float deltaTime, Vector2 force)
+    private Vector2 _currVelocity;
+
+    private void ApplyForce(float deltaTime, Vector2 force)
     {
-        Vector3 deltaPos = new(force.x * deltaTime, force.y * deltaTime, 0);
+        _currVelocity += force * deltaTime;
+        ApplyVelocity(deltaTime);
+    }
+
+    private void ApplyVelocity(float deltaTime)
+    {
+        Vector3 deltaPos = new(_currVelocity.x * deltaTime, _currVelocity.y * deltaTime, 0);
         transform.position += deltaPos;
     }
 
@@ -23,6 +31,7 @@ public class Item : MonoBehaviour
 
         // init
         _gravForce = new(0, -_gameConditions.Gravity);
+        _currVelocity = new(0, 0);
     }
 
     void Update()
