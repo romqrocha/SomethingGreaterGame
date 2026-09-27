@@ -1,16 +1,41 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ItemSpawner : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField]
+    private GameObject _item;
+
+    [SerializeField]
+    private float _spawnInterval;
+
+    private float _timeSinceLastSpawn = 0;
+
+    private void Spawn()
     {
-        
+        Instantiate(_item);
     }
 
-    // Update is called once per frame
+    void Start()
+    {
+        if (_item == null)
+        {
+            Debug.LogError("null item");
+        }
+
+        if (_spawnInterval <= 0)
+        {
+            Debug.LogError("spawn interval must be > 0");
+        }
+    }
+
     void Update()
     {
-        
+        _timeSinceLastSpawn += Time.deltaTime;
+        if (_timeSinceLastSpawn >= _spawnInterval)
+        {
+            Spawn();
+            _timeSinceLastSpawn = 0;
+        }
     }
 }
